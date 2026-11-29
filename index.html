@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عمرك - حاسبة العمر والتاريخ الهجري</title>
+<meta name="description" content="احسب عمرك بالتفصيل وحوّل التاريخ بين الميلادي والهجري.">
+<meta name="theme-color" content="#fff1de">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1527169045621990"
+     crossorigin="anonymous"></script>
+<style>:root{--bg:#fff8ef;--fg:#2b1d12;--mut:#7a6552;--card:#ffffff;--line:#f0e0cc;--inp:#fffdf9;--bar:#fff1de;--ac:#e8590c;--grad:linear-gradient(135deg,#f59f00,#e8590c)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Tahoma,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg);line-height:1.7;min-height:100vh}
+a{color:var(--ac)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header.top{padding:14px 0;border-bottom:1px solid var(--line);background:var(--bar)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-weight:800;font-size:1.25rem;color:var(--fg);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--grad);color:#fff;font-size:1.1rem}
+nav a{margin-inline-start:14px;text-decoration:none;color:var(--mut);font-size:.95rem}
+.hero{text-align:center;padding:34px 0 14px}
+.hero h1{margin:0 0 8px;font-size:clamp(1.6rem,5vw,2.5rem);line-height:1.3}
+.hero p{margin:0 auto;max-width:620px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+label{display:block;font-weight:700;margin:10px 0 6px}
+input,textarea,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--fg);font:inherit}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);outline-offset:1px}
+button,.btn{cursor:pointer;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;background:var(--grad);color:#fff;text-decoration:none;display:inline-block}
+button.sec,.btn.sec{background:transparent;color:var(--fg);border:1px solid var(--line)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.chip{padding:6px 13px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--fg);font-weight:600;cursor:pointer}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.ad-slot{margin:16px 0;min-height:0;text-align:center;overflow:hidden}
+.note{color:var(--mut);font-size:.9rem}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 34px;color:var(--mut);font-size:.9rem;text-align:center}
+footer a{margin:0 8px}
+.prose h2{margin-top:26px}.prose{padding-bottom:20px}
+.sr{position:absolute;left:-9999px}
+@media(max-width:560px){nav a{margin-inline-start:9px;font-size:.85rem}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html"><b>🎂</b>عمرك</a><nav><a href="index.html">الرئيسية</a><a href="privacy.html">الخصوصية</a></nav></div></header>
+<main class="wrap">
+
+<section class="hero"><h1>🎂 عمرك بالتفصيل</h1><p>اكتب تاريخ ميلادك وشوف عمرك بالسنين والشهور والأيام والساعات، وتاريخ ميلادك بالهجري، وفاضل كام يوم على عيد ميلادك.</p></section>
+<!-- ===== AD SLOT: top (يظهر بعد موافقة جوجل وإضافة رقم الوحدة في الأسفل) ===== -->
+<div class="ad-slot" data-slot="top"></div>
+<section class="card">
+<div class="grid"><div><label for="bd">تاريخ الميلاد</label><input type="date" id="bd"></div><div><label for="td">احسب العمر في تاريخ (اختياري)</label><input type="date" id="td"></div></div>
+<div class="row" style="margin-top:14px"><button id="go">احسب</button><button class="sec" id="clr">مسح</button></div>
+</section>
+<section id="res" hidden>
+<div class="card" style="text-align:center"><div class="note">عمرك</div><div id="main" style="font-size:clamp(1.5rem,6vw,2.4rem);font-weight:800;color:var(--ac)"></div></div>
+<div class="grid" id="stats"></div>
+</section>
+<!-- ===== AD SLOT: middle (يظهر بعد موافقة جوجل وإضافة رقم الوحدة في الأسفل) ===== -->
+<div class="ad-slot" data-slot="middle"></div>
+<section class="card"><h2 style="margin-top:0">تحويل التاريخ ميلادي ⇄ هجري</h2>
+<p>اليوم: <b id="today"></b></p>
+<div class="grid"><div><label for="cd">اختار تاريخ ميلادي</label><input type="date" id="cd"></div><div><label>التاريخ الهجري المقابل (أم القرى)</label><input id="ch" readonly></div></div>
+<p class="note">التاريخ الهجري محسوب بتقويم أم القرى المدمج في المتصفح، وممكن يختلف يوم عن رؤية الهلال في بلدك.</p></section>
+<!-- ===== AD SLOT: bottom (يظهر بعد موافقة جوجل وإضافة رقم الوحدة في الأسفل) ===== -->
+<div class="ad-slot" data-slot="bottom"></div>
+</main>
+<footer><div class="wrap"><a href="index.html">الرئيسية</a> · <a href="privacy.html">سياسة الخصوصية</a><p>© 2026 عمرك</p></div></footer>
+<script>
+(function(){var C="ca-pub-1527169045621990",S={top:"",middle:"",bottom:""}; /* ضع رقم وحدة الإعلان (Ad unit ID) من AdSense بين علامتي التنصيص */
+document.querySelectorAll('.ad-slot').forEach(function(el){var id=S[el.dataset.slot];if(!id){el.hidden=true;return}
+el.innerHTML='<ins class="adsbygoogle" style="display:block" data-ad-client="'+C+'" data-ad-slot="'+id+'" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}})})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+var Z=[['الجدي',1,19],['الدلو',2,18],['الحوت',3,20],['الحمل',4,19],['الثور',5,20],['الجوزاء',6,20],['السرطان',7,22],['الأسد',8,22],['العذراء',9,22],['الميزان',10,22],['العقرب',11,21],['القوس',12,21],['الجدي',12,31]];
+function zod(m,d){for(var i=0;i<Z.length;i++){if(m<Z[i][1]||(m==Z[i][1]&&d<=Z[i][2]))return Z[i][0]}return 'الجدي'}
+function hij(d){try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){return 'غير مدعوم في المتصفح'}}
+function greg(d){return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(d)}
+function parse(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function n(x){return x.toLocaleString('en-US')}
+function card(t,v){return '<div class="card" style="margin:0;text-align:center"><div class="note">'+t+'</div><div style="font-size:1.3rem;font-weight:800">'+v+'</div></div>'}
+function calc(){var b=$('bd').value;if(!b){$('bd').focus();return}var B=parse(b),T=$('td').value?parse($('td').value):new Date();T=new Date(T.getFullYear(),T.getMonth(),T.getDate());
+if(B>T){alert('تاريخ الميلاد لازم يكون قبل تاريخ الحساب');return}
+var y=T.getFullYear()-B.getFullYear(),m=T.getMonth()-B.getMonth(),d=T.getDate()-B.getDate();
+if(d<0){m--;d+=new Date(T.getFullYear(),T.getMonth(),0).getDate()}if(m<0){y--;m+=12}
+var days=Math.round((T-B)/864e5),nb=new Date(T.getFullYear(),B.getMonth(),B.getDate());if(nb<T)nb=new Date(T.getFullYear()+1,B.getMonth(),B.getDate());
+var left=Math.round((nb-T)/864e5);
+$('main').textContent=y+' سنة و '+m+' شهر و '+d+' يوم';
+$('stats').innerHTML=card('إجمالي الأيام',n(days))+card('إجمالي الأسابيع',n(Math.floor(days/7)))+card('إجمالي الشهور',n(y*12+m))+card('إجمالي الساعات',n(days*24))+card('إجمالي الدقائق',n(days*1440))+
+card('اتولدت يوم',DAYS[B.getDay()])+card('الميلادي',greg(B))+card('الهجري',hij(B))+card('برجك',zod(B.getMonth()+1,B.getDate()))+card('عيد ميلادك الجاي',left==0?'النهاردة! 🎉':'بعد '+n(left)+' يوم ('+DAYS[nb.getDay()]+')');
+$('res').hidden=false;$('res').scrollIntoView({behavior:'smooth'})}
+$('go').onclick=calc;$('clr').onclick=function(){$('bd').value='';$('td').value='';$('res').hidden=true};
+var now=new Date();$('today').textContent=greg(now)+' | '+hij(now)+' هـ';
+$('cd').value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+function conv(){var v=$('cd').value;$('ch').value=v?hij(parse(v)):''}
+$('cd').oninput=$('cd').onchange=conv;conv();
+$('bd').max=$('cd').value;
+})();
+</script>
+</body>
+</html>
