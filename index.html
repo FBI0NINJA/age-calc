@@ -95,7 +95,7 @@ $('stats').innerHTML=card('إجمالي الأيام',n(days))+card('إجمال�
 card('اتولدت يوم',DAYS[B.getDay()])+card('الميلادي',greg(B))+card('الهجري',hij(B))+card('برجك',zod(B.getMonth()+1,B.getDate()))+card('عيد ميلادك الجاي',left==0?'النهاردة! 🎉':'بعد '+n(left)+' يوم ('+DAYS[nb.getDay()]+')');
 $('res').hidden=false;$('res').scrollIntoView({behavior:'smooth'})}
 $('go').onclick=calc;$('clr').onclick=function(){$('bd').value='';$('td').value='';$('res').hidden=true};
-var now=new Date();$('today').textContent=greg(now)+' | '+hij(now)+' هـ';
+var now=new Date();$('today').textContent=greg(now)+' | '+hij(now);
 $('cd').value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
 function conv(){var v=$('cd').value;$('ch').value=v?hij(parse(v)):''}
 $('cd').oninput=$('cd').onchange=conv;conv();
